@@ -35,7 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!localStorage.getItem(TOKEN_KEY)) return;
     authApi
       .me()
-      .then((fresh) => {
+      .then((profile) => {
+        // /auth/me answers the profile shape; the shell and the pages read the
+        // login shape, so map it once here.
+        const fresh = authApi.toSessionUser(profile);
         setUser(fresh);
         localStorage.setItem(USER_KEY, JSON.stringify(fresh));
       })

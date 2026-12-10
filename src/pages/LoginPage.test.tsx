@@ -13,6 +13,18 @@ const api = vi.hoisted(() => ({
   login: vi.fn(),
   me: vi.fn(),
   logout: vi.fn(),
+  toSessionUser: (profile: {
+    id: string;
+    email: string;
+    role: Role;
+    employee: { id: string; fullName: string } | null;
+  }) => ({
+    id: profile.id,
+    email: profile.email,
+    role: profile.role,
+    employeeId: profile.employee?.id ?? null,
+    fullName: profile.employee?.fullName ?? null,
+  }),
 }));
 vi.mock('../api/auth', () => api);
 

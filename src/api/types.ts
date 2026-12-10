@@ -12,6 +12,22 @@ export interface SessionUser {
   // The auth service answers null when an HRD_ADMIN has no employee row.
   fullName: string | null;
 }
+/** GET /auth/me (US-2.3): the profile a hard refresh resolves the role from. */
+export interface MeView {
+  id: string;
+  email: string;
+  role: Role;
+  isActive: boolean;
+  employee: {
+    id: string;
+    fullName: string;
+    position: { id: string; code: string; name: string } | null;
+    employmentStatus: 'ACTIVE' | 'INACTIVE';
+    phone: string | null;
+    joinedAt: string;
+  } | null;
+  createdAt: string;
+}
 export interface LoginResponse {
   accessToken: string;
   tokenType: 'Bearer';

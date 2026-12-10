@@ -10,6 +10,18 @@ const api = vi.hoisted(() => ({
   login: vi.fn(),
   me: vi.fn(),
   logout: vi.fn(),
+  toSessionUser: (profile: {
+    id: string;
+    email: string;
+    role: SessionUser['role'];
+    employee: { id: string; fullName: string } | null;
+  }): SessionUser => ({
+    id: profile.id,
+    email: profile.email,
+    role: profile.role,
+    employeeId: profile.employee?.id ?? null,
+    fullName: profile.employee?.fullName ?? null,
+  }),
 }));
 vi.mock('../api/auth', () => api);
 
@@ -75,6 +87,23 @@ describe('AuthContext', () => {
     await waitFor(() => expect(screen.getByTestId('ready')).toHaveTextContent('true'));
     expect(screen.getByTestId('user')).toHaveTextContent('budi@dexa.co.id');
     expect(localStorage.getItem(TOKEN_KEY)).toBe('jwt');
+  });
+
+  it('maps the /auth/me profile back to the login shape (employeeId, fullName)', async () => {
+    localStorage.setItem(TOKEN_KEY, 'jwt');
+    api.me.mockResolvedValue({
+      id: 'user-1',
+      email: 'budi@dexa.co.id',
+      role: 'EMPLOYEE',
+      isActive: true,
+      employee: { id: 'emp-9', fullName: 'Budi Santoso' },
+      createdAt: '2024-02-28T02:10:00.000Z',
+    });
+    renderProbe();
+    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('budi@dexa.co.id'));
+    const stored = JSON.parse(localStorage.getItem(USER_KEY) ?? '{}');
+    expect(stored.employeeId).toBe('emp-9');
+    expect(stored.fullName).toBe('Budi Santoso');
   });
 
   it('drops the session when /auth/me answers 401', async () => {

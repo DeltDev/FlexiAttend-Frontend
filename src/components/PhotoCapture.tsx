@@ -124,7 +124,12 @@ export function PhotoCapture({
           ref={videoRef}
           muted
           playsInline
-          style={{ width: '100%', maxWidth: 360, borderRadius: 10, background: '#000' }}
+          style={{
+            width: '100%',
+            maxWidth: 360,
+            borderRadius: 10,
+            background: 'var(--mantine-color-black)',
+          }}
         />
       ) : preview ? (
         <Image src={preview} alt="Pratinjau foto" h={200} w={300} fit="cover" radius="sm" />

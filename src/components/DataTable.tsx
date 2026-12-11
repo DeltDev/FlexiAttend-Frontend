@@ -1,4 +1,5 @@
-import { Center, Group, Loader, Pagination, Paper, Table, Text } from '@mantine/core';
+import { Center, Group, Loader, Pagination, Paper, Table, Text, UnstyledButton } from '@mantine/core';
+import { IconArrowsSort, IconSortAscending, IconSortDescending } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
 export interface Column<T> {
@@ -7,6 +8,13 @@ export interface Column<T> {
   render: (row: T) => ReactNode;
   align?: 'left' | 'right' | 'center';
   width?: number | string;
+  /** True when the server can sort this column. Needs `onSort`. */
+  sortable?: boolean;
+}
+
+export interface TableSort {
+  key: string;
+  order: 'asc' | 'desc';
 }
 
 interface DataTableProps<T> {
@@ -20,11 +28,16 @@ interface DataTableProps<T> {
   totalPages?: number;
   total?: number;
   onPageChange?: (page: number) => void;
+  /** The order the server applied. The table never sorts the rows itself. */
+  sort?: TableSort;
+  /** Emits the intent; the caller refetches with the new order. */
+  onSort?: (key: string) => void;
 }
 
 /**
- * One table for every screen (US-6.2): loading, error, empty and populated.
- * The states are a prop, so no page invents its own spinner.
+ * One table for every screen: loading, error, empty and populated. Sorting and
+ * paging are props only, because a second local sort would disagree with the
+ * server page.
  */
 export function DataTable<T>({
   rows,
@@ -37,6 +50,8 @@ export function DataTable<T>({
   totalPages,
   total,
   onPageChange,
+  sort,
+  onSort,
 }: DataTableProps<T>) {
   if (loading) {
     return (
@@ -62,17 +77,43 @@ export function DataTable<T>({
     );
   }
 
+  const SortIcon = sort?.order === 'asc' ? IconSortAscending : IconSortDescending;
+
   return (
     <>
       <Table.ScrollContainer minWidth={640}>
         <Table>
           <Table.Thead>
             <Table.Tr>
-              {columns.map((column) => (
-                <Table.Th key={column.key} ta={column.align} w={column.width}>
-                  {column.header}
-                </Table.Th>
-              ))}
+              {columns.map((column) => {
+                const canSort = column.sortable && onSort;
+                const active = sort?.key === column.key;
+                return (
+                  <Table.Th
+                    key={column.key}
+                    ta={column.align}
+                    w={column.width}
+                    aria-sort={active ? (sort?.order === 'asc' ? 'ascending' : 'descending') : undefined}
+                  >
+                    {canSort ? (
+                      <UnstyledButton
+                        onClick={() => onSort(column.key)}
+                        aria-label={`Urutkan ${column.header}`}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                      >
+                        {column.header}
+                        {active ? (
+                          <SortIcon size={14} aria-hidden />
+                        ) : (
+                          <IconArrowsSort size={14} opacity={0.5} aria-hidden />
+                        )}
+                      </UnstyledButton>
+                    ) : (
+                      column.header
+                    )}
+                  </Table.Th>
+                );
+              })}
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>

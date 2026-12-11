@@ -10,6 +10,11 @@ import { DataTable, PageHeader, StatusBadge, type Column } from '../../component
 import { formatDay } from '../../lib/date';
 
 
+// Sorting is a server concern: the URL holds the order and the request sends
+// it, so a reload shows the same page. The column key never reaches the SQL.
+const SORT_KEYS = { name: 'fullName', email: 'email', joinedAt: 'joinedAt' } as const;
+type SortColumn = keyof typeof SORT_KEYS;
+
 export default function EmployeeListPage() {
   const [params, setParams] = useSearchParams();
 
@@ -17,6 +22,12 @@ export default function EmployeeListPage() {
   const q = params.get('q') ?? '';
   const positionId = params.get('position') ?? '';
   const status = params.get('status') ?? '';
+
+  const sortParam = params.get('sort') ?? 'fullName';
+  const sortColumn = (Object.keys(SORT_KEYS) as SortColumn[]).find(
+    (key) => SORT_KEYS[key] === sortParam,
+  ) ?? 'name';
+  const sortOrder = params.get('order') === 'desc' ? 'desc' : 'asc';
 
   const [search, setSearch] = useState(q);
   const [debouncedSearch] = useDebouncedValue(search, 350);
@@ -56,8 +67,8 @@ export default function EmployeeListPage() {
         status: status === 'ACTIVE' || status === 'INACTIVE' ? status : undefined,
         page,
         limit: 20,
-        sort: 'fullName',
-        order: 'asc',
+        sort: SORT_KEYS[sortColumn],
+        order: sortOrder,
       })
       .then((data) => {
         if (alive) setResult(data);
@@ -71,7 +82,13 @@ export default function EmployeeListPage() {
     return () => {
       alive = false;
     };
-  }, [q, positionId, status, page]);
+  }, [q, positionId, status, page, sortColumn, sortOrder]);
+
+  function sortBy(key: string) {
+    if (!(key in SORT_KEYS)) return;
+    const next = sortColumn === key && sortOrder === 'asc' ? 'desc' : 'asc';
+    update({ sort: SORT_KEYS[key as SortColumn], order: next, page: '1' });
+  }
 
   const columns: Column<EmployeeView>[] = [
     {
@@ -82,10 +99,11 @@ export default function EmployeeListPage() {
           {row.fullName}
         </Link>
       ),
+      sortable: true,
     },
-    { key: 'email', header: 'Email', render: (row) => row.email },
+    { key: 'email', header: 'Email', render: (row) => row.email, sortable: true },
     { key: 'position', header: 'Posisi', render: (row) => row.position?.name ?? '—' },
-    { key: 'joinedAt', header: 'Bergabung', render: (row) => formatDay(row.joinedAt) },
+    { key: 'joinedAt', header: 'Bergabung', render: (row) => formatDay(row.joinedAt), sortable: true },
     {
       key: 'status',
       header: 'Status',
@@ -163,6 +181,8 @@ export default function EmployeeListPage() {
         totalPages={result?.meta.totalPages}
         total={result?.meta.total}
         onPageChange={(next) => update({ page: String(next) })}
+        sort={{ key: sortColumn, order: sortOrder }}
+        onSort={sortBy}
       />
     </>
   );

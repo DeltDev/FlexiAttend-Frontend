@@ -12,6 +12,11 @@ import { duration } from '../../lib/format';
  * The HRD table and the tiles for the same day. Both numbers come from the
  * server; the browser never recomputes a total.
  */
+// The order lives in the URL and the server applies it; the table only
+// renders what it is given.
+const SORT_KEYS = { date: 'workDate', in: 'checkInAt', status: 'status' } as const;
+type SortColumn = keyof typeof SORT_KEYS;
+
 export default function MonitoringPage() {
   const [params, setParams] = useSearchParams();
   const from = params.get('from') ?? jakartaDate();
@@ -19,6 +24,11 @@ export default function MonitoringPage() {
   const status = params.get('status') ?? '';
   const employeeId = params.get('employeeId') ?? '';
   const page = Math.max(1, Number(params.get('page')) || 1);
+  const sortParam = params.get('sort') ?? 'workDate';
+  const sortColumn = (Object.keys(SORT_KEYS) as SortColumn[]).find(
+    (key) => SORT_KEYS[key] === sortParam,
+  ) ?? 'date';
+  const sortOrder = params.get('order') === 'asc' ? 'asc' : 'desc';
 
   const [result, setResult] = useState<Page<AttendanceView> | null>(null);
   const [summary, setSummary] = useState<DailySummary | null>(null);
@@ -56,8 +66,8 @@ export default function MonitoringPage() {
         employeeId: employeeId || undefined,
         page,
         limit: 20,
-        sort: 'workDate',
-        order: 'desc',
+        sort: SORT_KEYS[sortColumn],
+        order: sortOrder,
       })
       .then((data) => {
         if (alive) setResult(data);
@@ -71,7 +81,13 @@ export default function MonitoringPage() {
     return () => {
       alive = false;
     };
-  }, [from, to, status, employeeId, page]);
+  }, [from, to, status, employeeId, page, sortColumn, sortOrder]);
+
+  function sortBy(key: string) {
+    if (!(key in SORT_KEYS)) return;
+    const next = sortColumn === key && sortOrder === 'desc' ? 'asc' : 'desc';
+    update({ sort: SORT_KEYS[key as SortColumn], order: next });
+  }
 
   useEffect(() => {
     let alive = true;
@@ -91,7 +107,7 @@ export default function MonitoringPage() {
   const back = params.toString() ? `?${params.toString()}` : '';
 
   const columns: Column<AttendanceView>[] = [
-    { key: 'date', header: 'Tanggal', render: (row) => formatDay(row.workDate) },
+    { key: 'date', header: 'Tanggal', render: (row) => formatDay(row.workDate), sortable: true },
     {
       key: 'employee',
       header: 'Karyawan',
@@ -106,13 +122,14 @@ export default function MonitoringPage() {
         </Stack>
       ),
     },
-    { key: 'in', header: 'Check-in', render: (row) => formatTime(row.checkInAt) },
+    { key: 'in', header: 'Check-in', render: (row) => formatTime(row.checkInAt), sortable: true },
     { key: 'out', header: 'Check-out', render: (row) => formatTime(row.checkOutAt) },
     { key: 'duration', header: 'Durasi', render: (row) => duration(row.durationMinutes) },
     {
       key: 'status',
       header: 'Status',
       render: (row) => (row.status ? <StatusBadge value={row.status} /> : '—'),
+      sortable: true,
     },
     {
       key: 'detail',
@@ -193,6 +210,8 @@ export default function MonitoringPage() {
         totalPages={result?.meta.totalPages}
         total={result?.meta.total}
         onPageChange={(next) => update({ page: String(next) })}
+        sort={{ key: sortColumn, order: sortOrder }}
+        onSort={sortBy}
       />
     </>
   );

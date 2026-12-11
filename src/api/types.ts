@@ -1,4 +1,6 @@
 
+import type { components as AttendanceSchemas } from './generated/attendance';
+
 export type Role = 'EMPLOYEE' | 'HRD_ADMIN';
 export type AttendanceStatus = 'PRESENT' | 'LATE';
 export type PhotoKind = 'CHECK_IN' | 'CHECK_OUT';
@@ -99,14 +101,8 @@ export interface Page<T> {
   meta: PageMeta;
 }
 
-export interface DailySummary {
-  date: string;
-  present: number;
-  late: number;
-  checkedOut: number;
-  totalEmployees: number;
-  notCheckedIn: number;
-}
+/** Generated from docs/openapi.attendance.json (`pnpm gen:api`). */
+export type DailySummary = AttendanceSchemas['schemas']['DailySummaryDto'];
 export interface NotificationView {
   id: string;
   kind: string;

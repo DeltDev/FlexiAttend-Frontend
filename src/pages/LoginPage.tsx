@@ -134,7 +134,7 @@ export default function LoginPage() {
           </form>
 
           <Text size="xs" c="rgba(255,255,255,0.6)" mt="lg">
-            Demo: hrd@dexa.co.id / budi@dexa.co.id - password Rahasia#2026
+            Demo: hrd@dexa.co.id / budi@dexa.co.id - password ada di README
           </Text>
           <Text size="xs" c="rgba(255,255,255,0.6)" mt={6}>
             Forgot password? Contact HRD.

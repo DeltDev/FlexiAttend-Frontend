@@ -1,18 +1,19 @@
-// Hand-written from GET /api/docs-json (US-6.3). The guide warns against
-// a codegen step that nobody re-runs; these shapes are checked by tsc.
+
 export type Role = 'EMPLOYEE' | 'HRD_ADMIN';
 export type AttendanceStatus = 'PRESENT' | 'LATE';
 export type PhotoKind = 'CHECK_IN' | 'CHECK_OUT';
+export type AttendanceState = 'NOT_CHECKED_IN' | 'CHECKED_IN' | 'COMPLETED';
+export type EmploymentStatus = 'ACTIVE' | 'INACTIVE';
 
 export interface SessionUser {
   id: string;
   email: string;
   role: Role;
   employeeId: string | null;
-  // The auth service answers null when an HRD_ADMIN has no employee row.
+
   fullName: string | null;
 }
-/** GET /auth/me (US-2.3): the profile a hard refresh resolves the role from. */
+
 export interface MeView {
   id: string;
   email: string;
@@ -22,7 +23,7 @@ export interface MeView {
     id: string;
     fullName: string;
     position: { id: string; code: string; name: string } | null;
-    employmentStatus: 'ACTIVE' | 'INACTIVE';
+    employmentStatus: EmploymentStatus;
     phone: string | null;
     joinedAt: string;
   } | null;
@@ -40,35 +41,47 @@ export interface PhotoView {
   mimeType: string;
   sizeBytes: number;
 }
+
 export interface AttendanceView {
-  id: string;
-  employeeId: string;
+  id: string | null;
+  employeeId: string | null;
+  employee: { fullName: string; position: string | null } | null;
   workDate: string;
   checkInAt: string | null;
   checkOutAt: string | null;
   durationMinutes: number | null;
-  status: AttendanceStatus;
+  status: AttendanceStatus | null;
   note: string | null;
+  state: AttendanceState;
   photos: PhotoView[];
-}
-export interface TodayView {
-  state: 'NOT_CHECKED_IN' | 'CHECKED_IN' | 'COMPLETED';
-  record: AttendanceView | null;
 }
 export interface EmployeeView {
   id: string;
-  userId: string;
-  fullName: string;
   email: string;
-  positionId: string;
+  fullName: string;
   position: { id: string; code: string; name: string } | null;
-  joinedAt: string;
   phone: string | null;
-  employmentStatus: 'ACTIVE' | 'INACTIVE';
+  joinedAt: string;
+  employmentStatus: EmploymentStatus;
+  isActive: boolean;
   createdAt: string;
+  updatedAt: string;
+}
+export interface AttendanceSummary {
+  from: string;
+  to: string;
+  present: number;
+  late: number;
+  checkedOut: number;
+  totalRecords: number;
 }
 export interface EmployeeDetail extends EmployeeView {
-  summary: { workDays: number; present: number; late: number; absent: number; totalMinutes: number };
+  summary: AttendanceSummary;
+}
+export interface CreatedEmployee {
+  employee: EmployeeView;
+  user: { id: string; email: string; role: Role };
+  temporaryPassword: string;
 }
 export interface PositionView {
   id: string;
@@ -85,26 +98,14 @@ export interface Page<T> {
   data: T[];
   meta: PageMeta;
 }
-export interface SummaryView {
+
+export interface DailySummary {
   date: string;
-  activeEmployees: number;
   present: number;
   late: number;
-  notCheckedIn: number;
   checkedOut: number;
-}
-export interface TrackerDay {
-  date: string;
-  state: 'PRESENT' | 'LATE' | 'ABSENT' | 'OFF' | 'FUTURE';
-  checkInAt: string | null;
-  checkOutAt: string | null;
-  durationMinutes: number | null;
-}
-export interface TrackerView {
-  month: string;
-  employeeId: string;
-  days: TrackerDay[];
-  totals: { present: number; late: number; absent: number; off: number; onTimeRate: number };
+  totalEmployees: number;
+  notCheckedIn: number;
 }
 export interface NotificationView {
   id: string;

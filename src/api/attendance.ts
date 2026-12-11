@@ -1,9 +1,20 @@
 import { http } from './client';
-import type { AttendanceView } from './types';
+import type { AttendanceView, Page } from './types';
 
 /** Today for the signed-in employee. The server decides the work date. */
 export async function today(): Promise<AttendanceView> {
   const { data } = await http.get<AttendanceView>('/attendance/today');
+  return data;
+}
+
+/** Own history for a date range. The token decides the employee. */
+export async function myHistory(params: {
+  from?: string;
+  to?: string;
+  page?: number;
+  limit?: number;
+}): Promise<Page<AttendanceView>> {
+  const { data } = await http.get<Page<AttendanceView>>('/attendance/me', { params });
   return data;
 }
 

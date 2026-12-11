@@ -12,13 +12,14 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { IconLogin, IconLogout, IconRefresh } from '@tabler/icons-react';
+import { IconLogin, IconRefresh } from '@tabler/icons-react';
 import { attendanceApi } from '../../api';
 import { toApiError } from '../../api/errors';
 import type { AttendanceView } from '../../api/types';
 import { PageHeader, PhotoCapture, StatusBadge } from '../../components';
 import { formatLongDate, formatTime } from '../../lib/date';
 import { duration } from '../../lib/format';
+import { CheckOutCard } from './CheckOutCard';
 
 /**
  * The today card. The server decides the work date and the state; this page
@@ -151,19 +152,7 @@ export default function TodayPage() {
           )}
 
           {state === 'CHECKED_IN' && (
-            <>
-              <Alert color="blue" variant="light">
-                Check-in tercatat pukul {formatTime(record.checkInAt)}. Foto check-out opsional.
-              </Alert>
-              <Group>
-                <Button leftSection={<IconLogout size={16} />} disabled>
-                  Check-out
-                </Button>
-              </Group>
-              <Text size="xs" c="dimmed">
-                Tombol check-out aktif pada langkah berikutnya.
-              </Text>
-            </>
+            <CheckOutCard record={record} onDone={setRecord} />
           )}
 
           {state === 'COMPLETED' && (

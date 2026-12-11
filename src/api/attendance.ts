@@ -15,3 +15,11 @@ export async function checkIn(photo: File | Blob, note?: string): Promise<Attend
   const { data } = await http.post<AttendanceView>('/attendance/check-in', form);
   return data;
 }
+
+/** Check out. The second photo is optional; the server clock decides the time. */
+export async function checkOut(photo?: File | Blob | null): Promise<AttendanceView> {
+  const form = new FormData();
+  if (photo) form.append('photo', photo, photo instanceof File ? photo.name : 'check-out.jpg');
+  const { data } = await http.post<AttendanceView>('/attendance/check-out', form);
+  return data;
+}

@@ -161,15 +161,14 @@ export default function EmployeeEditPage() {
             />
 
             {formError && (
-              <Text size="sm" c="red.7" role="alert">
+              <Text size="sm" c="sand.2" role="alert">
                 {formError}
               </Text>
             )}
 
             <Group justify="space-between">
               <Button
-                variant="light"
-                color="red"
+                variant="default"
                 leftSection={<IconUserOff size={16} />}
                 onClick={() => setConfirming(true)}
                 type="button"

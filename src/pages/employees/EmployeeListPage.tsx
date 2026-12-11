@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button, Group, Paper, Select, Stack, TextInput } from '@mantine/core';
+import { Button, Group, Paper, Select, SimpleGrid, Stack, TextInput } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { IconPlus, IconSearch } from '@tabler/icons-react';
 import { employeesApi } from '../../api';
@@ -78,7 +78,7 @@ export default function EmployeeListPage() {
       key: 'name',
       header: 'Nama',
       render: (row) => (
-        <Link to={`/employees/${row.id}`} style={{ fontWeight: 600 }}>
+        <Link to={`/employees/${row.id}`} style={{ fontWeight: 600, color: 'inherit' }}>
           {row.fullName}
         </Link>
       ),
@@ -107,7 +107,7 @@ export default function EmployeeListPage() {
 
       <Paper p="md" mb="md" withBorder>
         <Stack gap="sm">
-          <Group grow align="flex-end">
+          <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
             <TextInput
               label="Cari"
               placeholder="Nama atau email"
@@ -134,11 +134,11 @@ export default function EmployeeListPage() {
               value={status || null}
               onChange={(value) => update({ status: value ?? '', page: '1' })}
             />
-          </Group>
+          </SimpleGrid>
           {(q || positionId || status) && (
             <Group>
               <Button
-                variant="subtle"
+                variant="default"
                 size="xs"
                 onClick={() => {
                   setSearch('');

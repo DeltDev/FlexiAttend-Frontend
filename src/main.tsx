@@ -14,7 +14,7 @@ import { AuthProvider } from './auth/AuthContext';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <MantineProvider theme={theme} defaultColorScheme="light">
+    <MantineProvider theme={theme} defaultColorScheme="dark">
       <Notifications position="top-right" limit={3} />
       <ModalsProvider>
         <AuthProvider>

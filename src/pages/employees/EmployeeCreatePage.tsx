@@ -113,7 +113,7 @@ export default function EmployeeCreatePage() {
             <TextInput label="Telepon" placeholder="081234567890" {...form.getInputProps('phone')} />
 
             {formError && (
-              <Text size="sm" c="red.7" role="alert">
+              <Text size="sm" c="sand.2" role="alert">
                 {formError}
               </Text>
             )}

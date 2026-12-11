@@ -11,7 +11,7 @@ export default function ForbiddenPage() {
   return (
     <Center mih={420}>
       <Stack align="center" gap="md">
-        <Text fz={72} fw={700} c="gray.4" lh={1}>403</Text>
+        <Text fz={72} fw={700} c="sand.1" lh={1}>403</Text>
         <Title order={1} fz={24}>You do not have access to this page</Title>
         <Text c="dimmed" maw={480} ta="center">
           This page is for the other role. Your account keeps its own pages.

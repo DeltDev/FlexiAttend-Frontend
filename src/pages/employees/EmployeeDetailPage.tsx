@@ -136,7 +136,7 @@ export default function EmployeeDetailPage() {
           </SimpleGrid>
           <Group mt="md">
             <Button
-              variant="light"
+              variant="default"
               component={Link}
               to={`/monitoring?employeeId=${employee.id}&from=${summary.from}&to=${summary.to}`}
             >
@@ -147,7 +147,8 @@ export default function EmployeeDetailPage() {
       </SimpleGrid>
 
       <Paper p="md" withBorder>
-        <Table>
+        <Table.ScrollContainer minWidth={320}>
+          <Table>
           <Table.Tbody>
             <Table.Tr>
               <Table.Th w={200}>ID karyawan</Table.Th>
@@ -158,7 +159,8 @@ export default function EmployeeDetailPage() {
               <Table.Td>{employee.position?.code ?? '—'}</Table.Td>
             </Table.Tr>
           </Table.Tbody>
-        </Table>
+          </Table>
+        </Table.ScrollContainer>
       </Paper>
     </>
   );

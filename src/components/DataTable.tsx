@@ -48,7 +48,7 @@ export function DataTable<T>({
   if (error) {
     return (
       <Paper p="lg" withBorder>
-        <Text c="red.7" size="sm">
+        <Text c="sand.2" size="sm">
           {error}
         </Text>
       </Paper>

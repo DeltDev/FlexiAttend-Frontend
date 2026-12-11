@@ -37,7 +37,7 @@ export function CheckOutCard({
 
   return (
     <Stack>
-      <Alert color="blue" variant="light">
+      <Alert color="sand" variant="light">
         Check-in tercatat pukul {formatTime(record.checkInAt)}. Foto check-out opsional.
         Check-out baru dapat dilakukan mulai pukul 17:00 WIB.
       </Alert>
@@ -57,7 +57,7 @@ export function CheckOutCard({
         </Button>
       </Group>
       {error && (
-        <Text size="sm" c="red.7" role="alert">
+        <Text size="sm" c="sand.2" role="alert">
           {error}
         </Text>
       )}

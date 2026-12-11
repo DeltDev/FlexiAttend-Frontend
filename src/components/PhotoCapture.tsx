@@ -142,7 +142,7 @@ export function PhotoCapture({
           </>
         ) : (
           <>
-            <Button variant="light" leftSection={<IconCamera size={16} />} onClick={startCamera}>
+            <Button variant="default" leftSection={<IconCamera size={16} />} onClick={startCamera}>
               Buka kamera
             </Button>
             <Button
@@ -161,7 +161,7 @@ export function PhotoCapture({
               />
             </Button>
             {preview && (
-              <Button variant="subtle" leftSection={<IconRefresh size={16} />} onClick={() => onChange(null)}>
+              <Button variant="default" leftSection={<IconRefresh size={16} />} onClick={() => onChange(null)}>
                 Ulangi
               </Button>
             )}
@@ -170,7 +170,7 @@ export function PhotoCapture({
       </Group>
 
       {message && (
-        <Text size="xs" c="red.7" role="alert">
+        <Text size="xs" c="sand.2" role="alert">
           {message}
         </Text>
       )}

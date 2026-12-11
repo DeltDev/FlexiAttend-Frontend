@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import TrackerPage from './tracker/TrackerPage';
+import HistoryPage from './attendance/HistoryPage';
+import MonitoringPage from './monitoring/MonitoringPage';
+import AttendanceDetailPage from './monitoring/AttendanceDetailPage';
 
 function renderPage(element: React.ReactNode) {
   return render(<MantineProvider>{element}</MantineProvider>);

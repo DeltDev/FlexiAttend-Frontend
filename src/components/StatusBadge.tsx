@@ -16,7 +16,7 @@ const LABELS: Record<Status, string> = {
 const COLORS: Record<Status, string> = {
   PRESENT: 'present',
   LATE: 'late',
-  CHECKED_IN: 'blue',
+  CHECKED_IN: 'sand',
   COMPLETED: 'present',
   NOT_CHECKED_IN: 'gray',
   ACTIVE: 'present',

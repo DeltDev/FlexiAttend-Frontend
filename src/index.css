@@ -6,7 +6,10 @@ body,
 
 body {
   margin: 0;
-  background: #f5f6f8;
+  background: var(--mantine-color-body, #a32b2b);
+  color: var(--mantine-color-text, #fff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* the content area scrolls, the page does not: the sidebar stays put */
@@ -22,6 +25,12 @@ body {
   padding: 24px 32px;
 }
 
+@media (max-width: 48em) {
+  .app-scroll {
+    padding: 16px;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -32,4 +41,105 @@ body {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---- brand ---- */
+
+.brand-wordmark {
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ---- login ---- */
+
+.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background:
+    radial-gradient(120% 90% at 85% 0%, #b53a37 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, #8a1f20 0%, transparent 60%),
+    #a32b2b;
+}
+
+.login-hero {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 5vw, 72px);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.login-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(60, 6, 6, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+@media (min-width: 62em) {
+  .login-page {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .login-hero {
+    display: flex;
+  }
+
+  .login-form-side {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 61.99em) {
+  .login-card {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ---- shell ---- */
+
+.shell-header {
+  background: rgba(138, 31, 32, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.shell-navbar {
+  /* Solid while it is a drawer over the page, see the wide-screen rule. */
+  background: #8a1f20;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(60, 6, 6, 0.35);
+}
+
+@media (min-width: 62em) {
+  .shell-navbar {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.mantine-NavLink-root[data-active] {
+  background: #fff;
+  color: #a32b2b;
+}
+
+.mantine-NavLink-root[data-active]:hover {
+  background: #fbeceb;
 }

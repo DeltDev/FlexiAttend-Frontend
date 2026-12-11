@@ -26,25 +26,25 @@ export interface EmployeeInput {
   employmentStatus?: 'ACTIVE' | 'INACTIVE';
 }
 
-/** GET /employees (US-3.1): all filtering and paging happen on the server. */
+/** All filtering and paging happen on the server. */
 export async function list(query: EmployeeQuery): Promise<Page<EmployeeView>> {
   const { data } = await http.get<Page<EmployeeView>>('/employees', { params: query });
   return data;
 }
 
-/** GET /positions (US-3.1): read-only reference data. */
+/** Read-only reference data for the filter and the forms. */
 export async function positions(): Promise<PositionView[]> {
   const { data } = await http.get<PositionView[]>('/positions');
   return data;
 }
 
-/** POST /employees (US-3.2): the temporary password appears in this answer only. */
+/** The temporary password appears in this answer only. */
 export async function create(input: EmployeeInput): Promise<CreatedEmployee> {
   const { data } = await http.post<CreatedEmployee>('/employees', input);
   return data;
 }
 
-/** GET /employees/:id (US-3.4). */
+/** One employee, with the attendance summary for the range. */
 export async function detail(
   id: string,
   range?: { from?: string; to?: string },
@@ -53,13 +53,13 @@ export async function detail(
   return data;
 }
 
-/** PUT /employees/:id (US-3.3). */
+/** Updates the profile; an e-mail or status change also writes the login. */
 export async function update(id: string, input: Partial<EmployeeInput>): Promise<EmployeeDetail> {
   const { data } = await http.put<EmployeeDetail>(`/employees/${id}`, input);
   return data;
 }
 
-/** DELETE /employees/:id (US-3.3): a deactivation, not a delete. */
+/** Deactivates the account. This is not a delete: the history stays. */
 export async function deactivate(id: string): Promise<void> {
   await http.delete(`/employees/${id}`);
 }

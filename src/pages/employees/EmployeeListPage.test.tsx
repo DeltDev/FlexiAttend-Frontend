@@ -68,7 +68,7 @@ beforeEach(() => {
   api.list.mockResolvedValue(page());
 });
 
-describe('EmployeeListPage (US-3.1)', () => {
+describe('EmployeeListPage', () => {
   it('loads the list with the default query and draws the rows', async () => {
     renderList();
 

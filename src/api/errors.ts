@@ -1,4 +1,4 @@
-// The API always sends message as an ARRAY (US-1.3). One helper, used
+// The API always sends message as an ARRAY. One helper, used
 // by every call, turns it into the one sentence the toast shows.
 // Explicit fields, not constructor parameter properties: tsconfig has
 // `erasableSyntaxOnly`, which rejects them.

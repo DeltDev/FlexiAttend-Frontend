@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { http } from './client';
 
 const api = vi.hoisted(() => ({ post: vi.fn(), get: vi.fn() }));
 vi.mock('./client', () => ({ http: api, TOKEN_KEY: 'flexi.token', USER_KEY: 'flexi.user' }));

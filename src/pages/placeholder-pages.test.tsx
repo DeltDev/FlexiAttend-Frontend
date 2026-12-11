@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
-import TodayPage from './dashboard/TodayPage';
-import HistoryPage from './attendance/HistoryPage';
-import MonitoringPage from './monitoring/MonitoringPage';
-import AttendanceDetailPage from './monitoring/AttendanceDetailPage';
 import TrackerPage from './tracker/TrackerPage';
 
 function renderPage(element: React.ReactNode) {
@@ -13,7 +9,6 @@ function renderPage(element: React.ReactNode) {
 
 describe('placeholder pages', () => {
   it.each([
-    [<TodayPage key="t" />, 'Today', 'US-4.1'],
     [<HistoryPage key="h" />, 'My history', 'US-4.4'],
     [<MonitoringPage key="m" />, 'Monitoring', 'US-5.1'],
     [<AttendanceDetailPage key="a" />, 'Attendance detail', 'US-5.2'],

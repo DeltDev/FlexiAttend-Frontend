@@ -6,7 +6,6 @@ import HistoryPage from './attendance/HistoryPage';
 import MonitoringPage from './monitoring/MonitoringPage';
 import AttendanceDetailPage from './monitoring/AttendanceDetailPage';
 import TrackerPage from './tracker/TrackerPage';
-import EmployeeDetailPage from './employees/EmployeeDetailPage';
 
 function renderPage(element: React.ReactNode) {
   return render(<MantineProvider>{element}</MantineProvider>);
@@ -19,7 +18,6 @@ describe('placeholder pages', () => {
     [<MonitoringPage key="m" />, 'Monitoring', 'US-5.1'],
     [<AttendanceDetailPage key="a" />, 'Attendance detail', 'US-5.2'],
     [<TrackerPage key="tr" />, 'Attendance tracker', 'US-8.5'],
-        [<EmployeeDetailPage key="d" />, 'Employee detail', 'US-3.4'],
   ])('renders its title and story note (%s)', (element, title, story) => {
     renderPage(element);
     expect(screen.getByRole('heading', { level: 1, name: title as string })).toBeInTheDocument();

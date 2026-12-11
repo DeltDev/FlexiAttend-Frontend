@@ -15,10 +15,11 @@ describe('api barrel', () => {
 });
 
 describe('components barrel', () => {
-  it('re-exports the three shared components', () => {
+  it('re-exports the shared components', () => {
     expect(components.DataTable).toBeDefined();
     expect(components.PageHeader).toBeDefined();
     expect(components.StatusBadge).toBeDefined();
+    expect(components.ConfirmDialog).toBeDefined();
   });
 });
 

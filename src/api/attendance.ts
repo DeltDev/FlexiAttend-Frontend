@@ -1,5 +1,16 @@
 import { http } from './client';
-import type { AttendanceView, Page } from './types';
+import type { AttendanceStatus, AttendanceView, DailySummary, Page } from './types';
+
+export interface MonitoringQuery {
+  from?: string;
+  to?: string;
+  employeeId?: string;
+  status?: AttendanceStatus;
+  sort?: 'workDate' | 'checkInAt' | 'status';
+  order?: 'asc' | 'desc';
+  page?: number;
+  limit?: number;
+}
 
 /** Today for the signed-in employee. The server decides the work date. */
 export async function today(): Promise<AttendanceView> {
@@ -15,6 +26,24 @@ export async function myHistory(params: {
   limit?: number;
 }): Promise<Page<AttendanceView>> {
   const { data } = await http.get<Page<AttendanceView>>('/attendance/me', { params });
+  return data;
+}
+
+/** HRD table: every employee for a work-date range. Server filters and pages. */
+export async function monitoringList(query: MonitoringQuery): Promise<Page<AttendanceView>> {
+  const { data } = await http.get<Page<AttendanceView>>('/attendance', { params: query });
+  return data;
+}
+
+/** HRD detail: one row with both photo references. */
+export async function monitoringDetail(id: string): Promise<AttendanceView> {
+  const { data } = await http.get<AttendanceView>(`/attendance/${id}`);
+  return data;
+}
+
+/** HRD daily totals. The server counts, the browser never recomputes. */
+export async function summary(date?: string): Promise<DailySummary> {
+  const { data } = await http.get<DailySummary>('/attendance/summary', { params: { date } });
   return data;
 }
 

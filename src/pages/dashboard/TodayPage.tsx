@@ -9,24 +9,29 @@ import {
   SimpleGrid,
   Stack,
   Text,
+  TextInput,
   Title,
 } from '@mantine/core';
 import { IconLogin, IconLogout, IconRefresh } from '@tabler/icons-react';
 import { attendanceApi } from '../../api';
 import { toApiError } from '../../api/errors';
 import type { AttendanceView } from '../../api/types';
-import { PageHeader, StatusBadge } from '../../components';
+import { PageHeader, PhotoCapture, StatusBadge } from '../../components';
 import { formatLongDate, formatTime } from '../../lib/date';
 import { duration } from '../../lib/format';
 
 /**
  * The today card. The server decides the work date and the state; this page
- * only reads it. Check-in and check-out actions come in the next stories.
+ * only reads it. Check-in needs a photo; check-out comes in the next story.
  */
 export default function TodayPage() {
   const [record, setRecord] = useState<AttendanceView | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<File | Blob | null>(null);
+  const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -43,6 +48,25 @@ export default function TodayPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  async function submitCheckIn() {
+    if (!photo) {
+      setActionError('Foto bukti wajib diunggah');
+      return;
+    }
+    setSubmitting(true);
+    setActionError(null);
+    try {
+      const result = await attendanceApi.checkIn(photo, note);
+      setRecord(result);
+      setPhoto(null);
+      setNote('');
+    } catch (failure) {
+      setActionError(toApiError(failure).messages.join(' '));
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -101,14 +125,28 @@ export default function TodayPage() {
           {state === 'NOT_CHECKED_IN' && (
             <>
               <Text size="sm">Belum check-in hari ini.</Text>
+              <PhotoCapture value={photo} onChange={setPhoto} error={actionError} />
+              <TextInput
+                label="Catatan (opsional)"
+                placeholder="WFH dari rumah"
+                value={note}
+                onChange={(event) => setNote(event.currentTarget.value)}
+              />
               <Group>
-                <Button leftSection={<IconLogin size={16} />} disabled>
+                <Button
+                  leftSection={<IconLogin size={16} />}
+                  loading={submitting}
+                  disabled={!photo}
+                  onClick={() => void submitCheckIn()}
+                >
                   Check-in
                 </Button>
               </Group>
-              <Text size="xs" c="dimmed">
-                Tombol check-in aktif pada langkah berikutnya.
-              </Text>
+              {actionError && (
+                <Alert color="red" variant="light" role="alert">
+                  {actionError}
+                </Alert>
+              )}
             </>
           )}
 

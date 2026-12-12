@@ -17,7 +17,13 @@ import { attendanceApi } from '../../api';
 import { toApiError } from '../../api/errors';
 import type { AttendanceView } from '../../api/types';
 import { PageHeader, PhotoCapture, StatusBadge } from '../../components';
-import { formatLongDate, formatTime } from '../../lib/date';
+import {
+  CHECK_IN_CLOSE,
+  CHECK_IN_OPEN,
+  checkInWindow,
+  formatLongDate,
+  formatTime,
+} from '../../lib/date';
 import { duration } from '../../lib/format';
 import { CheckOutCard } from './CheckOutCard';
 
@@ -33,6 +39,14 @@ export default function TodayPage() {
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [now, setNow] = useState(() => new Date());
+
+  // The form follows the clock: it appears at 08:00 and leaves at 09:00
+  // without a reload. The server still refuses anything outside the window.
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -95,6 +109,7 @@ export default function TodayPage() {
   }
 
   const state = record.state;
+  const checkInState = checkInWindow(now);
 
   return (
     <>
@@ -120,10 +135,23 @@ export default function TodayPage() {
           </Group>
 
           <Text size="sm" c="dimmed">
-            Check-in setelah 09:00 WIB tercatat terlambat.
+            Check-in hanya dapat dilakukan pukul {CHECK_IN_OPEN}-{CHECK_IN_CLOSE} WIB.
           </Text>
 
-          {state === 'NOT_CHECKED_IN' && (
+          {state === 'NOT_CHECKED_IN' && checkInState === 'BEFORE_OPEN' && (
+            <Alert color="blue" variant="light">
+              Check-in baru dibuka pukul {CHECK_IN_OPEN} WIB. Form akan muncul otomatis.
+            </Alert>
+          )}
+
+          {state === 'NOT_CHECKED_IN' && checkInState === 'AFTER_CLOSE' && (
+            <Alert color="orange" variant="light">
+              Check-in sudah ditutup pukul {CHECK_IN_CLOSE} WIB. Hubungi HRD bila belum
+              check-in hari ini.
+            </Alert>
+          )}
+
+          {state === 'NOT_CHECKED_IN' && checkInState === 'OPEN' && (
             <>
               <Text size="sm">Belum check-in hari ini.</Text>
               <PhotoCapture value={photo} onChange={setPhoto} error={actionError} />

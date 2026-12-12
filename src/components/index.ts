@@ -6,3 +6,5 @@ export { ConfirmDialog } from './ConfirmDialog';
 export { PhotoCapture } from './PhotoCapture';
 export { PhotoPreview } from './PhotoPreview';
 export { EmptyState } from './EmptyState';
+export { Heatmap } from './Heatmap';
+export { KpiTile } from './KpiTile';

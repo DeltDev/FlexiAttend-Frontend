@@ -22,7 +22,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <RequireAuth roles={['EMPLOYEE']}><TodayPage /></RequireAuth> },
       { path: 'history', element: <RequireAuth roles={['EMPLOYEE']}><HistoryPage /></RequireAuth> },
-      { path: 'tracker', element: <RequireAuth><TrackerPage /></RequireAuth> },
+      { path: 'tracker', element: <RequireAuth roles={['EMPLOYEE']}><TrackerPage /></RequireAuth> },
       { path: 'monitoring', element: <RequireAuth roles={['HRD_ADMIN']}><MonitoringPage /></RequireAuth> },
       { path: 'monitoring/:id', element: <RequireAuth roles={['HRD_ADMIN']}><AttendanceDetailPage /></RequireAuth> },
       { path: 'employees', element: <RequireAuth roles={['HRD_ADMIN']}><EmployeeListPage /></RequireAuth> },

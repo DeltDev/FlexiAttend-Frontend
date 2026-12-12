@@ -19,7 +19,6 @@ export const NAV: Record<Role, NavItem[]> = {
   HRD_ADMIN: [
     { label: 'Monitoring', to: '/monitoring', icon: IconLayoutDashboard },
     { label: 'Employees', to: '/employees', icon: IconUsers },
-    { label: 'Tracker', to: '/tracker', icon: IconCalendarStats },
   ],
 };
 

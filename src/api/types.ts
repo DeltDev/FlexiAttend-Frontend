@@ -103,11 +103,3 @@ export interface Page<T> {
 
 /** Generated from docs/openapi.attendance.json (`pnpm gen:api`). */
 export type DailySummary = AttendanceSchemas['schemas']['DailySummaryDto'];
-export interface NotificationView {
-  id: string;
-  kind: string;
-  title: string;
-  body: string;
-  createdAt: string;
-  readAt: string | null;
-}
